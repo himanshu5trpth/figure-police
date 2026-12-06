@@ -1,0 +1,8 @@
+{
+  "venue": "ieee-single",
+  "dpi": 300,
+  "allow_nonzero_bar": false,
+  "fail_under": 85,
+  "format": "terminal",
+  "verbose": true
+}

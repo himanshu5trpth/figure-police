@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <rect id="canvas-bg" x="0" y="0" width="600" height="400" fill="#ffffff"/>
+
+  <!-- Clipped title extending past top and right viewBox bounds -->
+  <text id="plot-title" x="340" y="10" text-anchor="start" font-size="12" fill="#1e293b">Ablation Across Seven Variants and Four Benchmarks (85mm Column Hazard)</text>
+
+  <!-- Axes frame -->
+  <line x1="70" y1="45" x2="70" y2="330" stroke="#334155" stroke-width="1.5"/>
+  <line x1="70" y1="330" x2="575" y2="330" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Subtle low-contrast annotation -->
+  <text id="whisper-note" x="95" y="64" font-size="10" fill="#cbd5e1">n=3 seeds (low contrast note)</text>
+
+  <!-- Missing unit hint on Y-axis label -->
+  <text id="ylabel" data-role="ylabel" x="24" y="190" transform="rotate(-90 24 190)" text-anchor="middle" font-size="11" fill="#0f172a">Performance</text>
+  <text id="xlabel" data-role="xlabel" x="320" y="382" text-anchor="middle" font-size="11" fill="#0f172a">Model Configuration</text>
+
+  <!-- Truncated non-zero Y-axis ticks (starts at 80) -->
+  <text class="ytick" x="62" y="334" text-anchor="end" font-size="10" fill="#334155">80</text>
+  <text class="ytick" x="62" y="262" text-anchor="end" font-size="10" fill="#334155">85</text>
+  <text class="ytick" x="62" y="190" text-anchor="end" font-size="10" fill="#334155">90</text>
+  <text class="ytick" x="62" y="118" text-anchor="end" font-size="10" fill="#334155">95</text>
+  <text class="ytick" x="62" y="50" text-anchor="end" font-size="10" fill="#334155">100</text>
+
+  <!-- Red vs Green bars: collides in grayscale and deuteranopia, truncated baseline -->
+  <g id="bars" data-baseline="nonzero" data-ylim-min="80">
+    <rect data-role="bar" data-series="Baseline-A" data-value="84.2" data-baseline="nonzero" data-ylim-min="80" x="95" y="270" width="42" height="60" fill="#e53935"/>
+    <rect data-role="bar" data-series="Proposed-B" data-value="88.6" data-baseline="nonzero" data-ylim-min="80" x="142" y="206" width="42" height="124" fill="#43a047"/>
+
+    <rect data-role="bar" data-series="Baseline-A" data-value="89.1" data-baseline="nonzero" data-ylim-min="80" x="225" y="198" width="42" height="132" fill="#e53935"/>
+    <rect data-role="bar" data-series="Proposed-B" data-value="94.5" data-baseline="nonzero" data-ylim-min="80" x="272" y="120" width="42" height="210" fill="#43a047"/>
+
+    <rect data-role="bar" data-series="Baseline-A" data-value="91.0" data-baseline="nonzero" data-ylim-min="80" x="355" y="170" width="42" height="160" fill="#e53935"/>
+    <rect data-role="bar" data-series="Proposed-B" data-value="96.8" data-baseline="nonzero" data-ylim-min="80" x="402" y="88" width="42" height="242" fill="#43a047"/>
+
+    <rect data-role="bar" data-series="Baseline-A" data-value="92.4" data-baseline="nonzero" data-ylim-min="80" x="485" y="150" width="42" height="180" fill="#e53935"/>
+    <rect data-role="bar" data-series="Proposed-B" data-value="98.1" data-baseline="nonzero" data-ylim-min="80" x="532" y="70" width="42" height="260" fill="#43a047"/>
+  </g>
+
+  <!-- Overlapping X-axis tick labels -->
+  <text class="xtick" x="140" y="348" text-anchor="middle" font-size="10" fill="#0f172a">ResNet-50-Baseline</text>
+  <text class="xtick" x="195" y="348" text-anchor="middle" font-size="10" fill="#0f172a">ResNet-50-Ablation</text>
+  <text class="xtick" x="380" y="348" text-anchor="middle" font-size="10" fill="#0f172a">ViT-Base-16</text>
+  <text class="xtick" x="515" y="348" text-anchor="middle" font-size="10" fill="#0f172a">ViT-Large-16</text>
+
+  <!-- Legend box occluding plotted bars -->
+  <g id="legend" data-role="legend">
+    <rect data-role="legend-box" x="260" y="110" width="175" height="62" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+    <rect x="272" y="122" width="12" height="12" fill="#e53935"/>
+    <text x="290" y="132" font-size="10" fill="#0f172a">Baseline-A (Red)</text>
+    <rect x="272" y="144" width="12" height="12" fill="#43a047"/>
+    <text x="290" y="154" font-size="10" fill="#0f172a">Proposed-B (Green)</text>
+  </g>
+</svg>

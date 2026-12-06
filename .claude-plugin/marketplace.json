@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "figure-police-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "metadata": {
+    "description": "Install Figure Police (/figcop) directly from GitHub.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "figure-police",
+      "source": "./",
+      "description": "Audit scientific figures for print-scale font collapse, border bleed, grayscale/CVD collisions, jet/rainbow colormaps, truncated bar baselines, legend occlusion, and low DPI."
+    }
+  ]
+}

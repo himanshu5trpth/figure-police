@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <rect id="canvas-bg" x="0" y="0" width="320" height="220" fill="#ffffff"/>
+
+  <!-- Clean title well inside viewBox -->
+  <text id="plot-title" x="165" y="20" text-anchor="middle" font-size="13" fill="#0f172a">Model Accuracy by Variant</text>
+
+  <!-- Legend tucked cleanly in top whitespace above bars -->
+  <g id="legend" data-role="legend">
+    <rect data-role="legend-box" x="80" y="28" width="185" height="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="88" y="33" width="10" height="10" fill="#003F88"/>
+    <text x="103" y="42" font-size="11" fill="#0f172a">Baseline</text>
+    <rect x="168" y="33" width="10" height="10" fill="#D55E00"/>
+    <text x="183" y="42" font-size="11" fill="#0f172a">Ours</text>
+  </g>
+
+  <!-- Axes -->
+  <line x1="56" y1="58" x2="56" y2="178" stroke="#0f172a" stroke-width="1.4"/>
+  <line x1="56" y1="178" x2="302" y2="178" stroke="#0f172a" stroke-width="1.4"/>
+
+  <!-- Axis labels with explicit units -->
+  <text id="ylabel" data-role="ylabel" x="18" y="118" transform="rotate(-90 18 118)" text-anchor="middle" font-size="11" fill="#0f172a">Top-1 Accuracy (%)</text>
+  <text id="xlabel" data-role="xlabel" x="179" y="208" text-anchor="middle" font-size="11" fill="#0f172a">Architecture Variant</text>
+
+  <!-- Zero-based Y-axis ticks -->
+  <text class="ytick" x="50" y="182" text-anchor="end" font-size="11" fill="#0f172a">0</text>
+  <text class="ytick" x="50" y="152" text-anchor="end" font-size="11" fill="#0f172a">25</text>
+  <text class="ytick" x="50" y="122" text-anchor="end" font-size="11" fill="#0f172a">50</text>
+  <text class="ytick" x="50" y="92" text-anchor="end" font-size="11" fill="#0f172a">75</text>
+  <text class="ytick" x="50" y="62" text-anchor="end" font-size="11" fill="#0f172a">100</text>
+
+  <!-- Deep Cobalt (#003F88, L*=27.6) vs Vermilion (#D55E00, L*=54.1): passes WCAG, grayscale, CVD, zero baseline -->
+  <g id="bars" data-ylim-min="0">
+    <rect data-role="bar" data-series="Baseline" data-value="72.0" x="78" y="92" width="28" height="86" fill="#003F88"/>
+    <rect data-role="bar" data-series="Ours" data-value="84.5" x="112" y="77" width="28" height="101" fill="#D55E00"/>
+
+    <rect data-role="bar" data-series="Baseline" data-value="79.0" x="166" y="83" width="28" height="95" fill="#003F88"/>
+    <rect data-role="bar" data-series="Ours" data-value="91.5" x="200" y="68" width="28" height="110" fill="#D55E00"/>
+
+    <rect data-role="bar" data-series="Baseline" data-value="83.0" x="248" y="78" width="20" height="100" fill="#003F88"/>
+    <rect data-role="bar" data-series="Ours" data-value="94.0" x="272" y="65" width="20" height="113" fill="#D55E00"/>
+  </g>
+
+  <!-- Well-spaced X-ticks -->
+  <text class="xtick" x="109" y="193" text-anchor="middle" font-size="11" fill="#0f172a">Small</text>
+  <text class="xtick" x="197" y="193" text-anchor="middle" font-size="11" fill="#0f172a">Base</text>
+  <text class="xtick" x="270" y="193" text-anchor="middle" font-size="11" fill="#0f172a">Large</text>
+</svg>

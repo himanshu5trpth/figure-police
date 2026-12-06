@@ -1,0 +1,20 @@
+{
+  "name": "figure-police",
+  "version": "0.1.0",
+  "description": "Audit scientific figures for print-scale font collapse, border bleed, grayscale/CVD collisions, jet/rainbow colormaps, truncated bar baselines, legend occlusion, and low DPI.",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "repository": "https://github.com/himanshu5trpth/figure-police",
+  "license": "MIT",
+  "keywords": [
+    "ai-agent-skill",
+    "scientific-figures",
+    "matplotlib",
+    "svg",
+    "colorblind-accessibility",
+    "print-readiness",
+    "academic-publishing",
+    "figcop"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "figure-police-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "plugins": [
+    {
+      "name": "figure-police",
+      "source": "./",
+      "description": "Audit scientific figures (SVG, PNG, Matplotlib Python scripts) at real column print width for font collapse, border bleed, grayscale and CVD collisions, rainbow/jet colormaps, truncated bar baselines, legend occlusion, and low DPI."
+    }
+  ]
+}

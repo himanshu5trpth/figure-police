@@ -1,0 +1,47 @@
+$ figcop --version
+Figure Police (figcop) 0.1.0
+
+$ figcop demo
+Figure Police (figcop v0.1.0) — Production Desk Inspection
+Target : C:\Users\himan\PycharmProjects\Here I make my Skills\figure-police\figure-police\examples\crime-scene-plot\dense_ablation.svg [SVG]
+Venue  : ieee-single (85.0 mm column, min 7.0pt, min 300 DPI)
+Print Readiness Score: 1/100  [Crime Scene on Paper]
+Editor Note: "Do not send this to typesetters. It looks like a rainbow exploded inside a magnifying glass."
+
+[FAIL   ] FIG-01 Print-Scale Font Size: 15 label(s) shrink below 6.0pt at 85.0 mm (ieee-single).
+          Location : smallest='n=3 seeds (low contrast '
+          Evidence : Smallest effective font: 4.02pt; offenders: 'Ablation Across Se' (4.82pt), 'n=3 seeds (low con' (4.02pt), 'Performance' (4.42pt)
+          Fix      : Increase SVG font-size by 1.74x or author directly at 3.35 in width.
+[FAIL   ] FIG-02 Border Bleed & Clipping: 1 element(s) bleed outside the SVG viewBox (0,0,600,400).
+          Evidence : text 'Ablation Across Seve' clips top/right
+          Fix      : Expand SVG viewBox margins or re-export with `bbox_inches='tight'`.
+[FAIL   ] FIG-03 Overlapping Text Labels: 1 pair(s) of text bounding boxes collide.
+          Evidence : 'ResNet-50-Baseli' vs 'ResNet-50-Ablati'
+          Fix      : Rotate dense X-ticks 30-45 deg, thin tick frequency, or increase subplot padding.
+[WARNING] FIG-04 Axis Labels & Unit Hints: Candidate axis metadata gap: Y-axis label 'Performance' has no unit hint (e.g. `(%)`, `(ms)`, `[s]`).
+          Evidence : xlabel='Model Configuration', ylabel='Performance'
+          Fix      : Add explicit axis titles with units, e.g. `Accuracy (%)` or `Latency (ms)`.
+[FAIL   ] FIG-05 WCAG 2.1 Luminance Contrast: 1 element(s) fail WCAG 2.1 contrast against background #ffffff.
+          Evidence : text 'n=3 seeds (low c' #cbd5e1 (1.48:1 < 4.5:1)
+          Fix      : Darken foreground labels to >= 4.5:1 (#1e293b) and chart strokes/bars to >= 3.0:1.
+[PASS   ] FIG-06 Perceptual Colormap Check: No non-perceptual rainbow or jet colormap detected.
+[FAIL   ] FIG-07 Grayscale Luminance Separation: 1 series pair(s) collapse to indistinguishable grays in B&W print (dL* < 10).
+          Evidence : Baseline-A (#e53935, L*=51.7) vs Proposed-B (#43a047, L*=58.8) -> dL*=7.1
+          Fix      : Pair hue changes with luminance steps and distinct hatching/markers/line styles.
+[FAIL   ] FIG-08 Color-Vision Deficiency (CVD): 1 series pair(s) collide under deuteranopia/protanopia simulation.
+          Evidence : Baseline-A (#e53935) vs Proposed-B (#43a047) collapse under deuteranopia (dE=15.1)
+          Fix      : Switch to the Okabe-Ito palette (#0072B2, #D55E00, #009E73, #CC79A7) plus markers/hatching.
+[WARNING] FIG-09 Bar-Chart Zero Baseline: Truncated bar-chart Y-axis starts at 80.0 (> 0), visually exaggerating bar differences.
+          Evidence : Detected bar baseline y_min=80.0
+          Fix      : Start bar charts at 0, switch to a dot/lollipop plot, or pass `--allow-nonzero-bar` if intentional.
+[NOT_RUN] FIG-10 Shared-Metric Subplot Y-Limits: Fewer than 2 subplots with explicit Y-limits.
+[FAIL   ] FIG-11 Legend Data Occlusion: Legend box overlaps 3 plotted data element(s).
+          Evidence : bar 'Proposed-B' (2184 px^2 overlap); bar 'Baseline-A' (84 px^2 overlap); bar 'Proposed-B' (2046 px^2 overlap)
+          Fix      : Move the legend into whitespace above the plot (`ncol=2` header) or outside the right margin.
+[NOT_RUN] FIG-12 Effective Print DPI: Vector SVG scales cleanly to infinite DPI; raster DPI threshold skipped.
+
+$ figcop audit examples/crime-scene-plot/dense_ablation.svg --venue ieee-single --format html --output lightbox.html
+Wrote report to C:\Users\himan\AppData\Local\Temp\figcop-demo-v3q81cx1\lightbox.html
+
+$ figcop audit examples/crime-scene-plot/clean_publication.svg --venue ieee-single --quiet
+figcop: clean_publication.svg | ieee-single (85.0 mm) | Score 100/100 (Press-Ready) | 0 FAIL, 0 WARNING
