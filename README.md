@@ -108,7 +108,7 @@ figcop doctor
 | `FIG-05` | WCAG 2.1 Contrast | Text contrast `< 4.5:1` or graphical series `< 3.0:1` against background |
 | `FIG-06` | Perceptual Colormap | Non-perceptual `jet`, `rainbow`, `hsv`, `gist_rainbow`, or `nipy_spectral` |
 | `FIG-07` | Grayscale Luminance | Distinct series separated by CIE $\Delta L^* < 10.0$ (`FAIL`) or `< 15.0` (`WARNING`) |
-| `FIG-08` | CVD Collision | Series pair collapses under deuteranopia or protanopia ($\Delta E < 16.0$) |
+| `FIG-08` | CVD Collision | Series pair collapses under deuteranopia, protanopia, or tritanopia ($\Delta E < 16.0$) |
 | `FIG-09` | Bar-Chart Zero Baseline | Bar Y-axis starts above `0` (`WARNING`, bypassed with `--allow-nonzero-bar`) |
 | `FIG-10` | Shared-Metric Y-Limits | Multiple subplots share a metric with mismatched `ylim` bounds (`WARNING`) |
 | `FIG-11` | Legend Occlusion | Legend box overlaps plotted bars, lines, or markers |
