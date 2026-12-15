@@ -194,6 +194,7 @@ def render_html_lightbox(report: AuditReport, venue: VenueSpec) -> str:
   .mode-grayscale .stage {{ filter: grayscale(100%); }}
   .mode-deut .stage {{ filter: url(#lb-deut); }}
   .mode-prot .stage {{ filter: url(#lb-prot); }}
+  .mode-trit .stage {{ filter: url(#lb-trit); }}
   .proof-wrap {{ background: #0b1120; border-radius: 8px; padding: 12px; text-align: center; }}
   .proof-png {{ max-width: 100%; border-radius: 6px; }}
   .proof-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }}
@@ -253,6 +254,7 @@ def render_html_lightbox(report: AuditReport, venue: VenueSpec) -> str:
       <button onclick="setMode('grayscale', this)">Grayscale Printer</button>
       <button onclick="setMode('deut', this)">Deuteranopia</button>
       <button onclick="setMode('prot', this)">Protanopia</button>
+      <button onclick="setMode('trit', this)">Tritanopia</button>
     </div>
     <div id="proof-view" class="proof-wrap">{contact_panel_html}</div>
     <div id="single-view" class="stage hidden">{primary_preview}</div>
@@ -284,7 +286,7 @@ function setMode(mode, btn) {{
   const proof = document.getElementById('proof-view');
   const single = document.getElementById('single-view');
   const lb = document.getElementById('lightbox');
-  lb.classList.remove('mode-grayscale', 'mode-deut', 'mode-prot');
+  lb.classList.remove('mode-grayscale', 'mode-deut', 'mode-prot', 'mode-trit');
   if (mode === 'proof') {{
     proof.classList.remove('hidden');
     single.classList.add('hidden');
