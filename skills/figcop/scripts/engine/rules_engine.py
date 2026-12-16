@@ -116,13 +116,27 @@ _PROTANOPIA_M = (
     (-0.003882, -0.048116, 1.051998),
 )
 
+_TRITANOPIA_M = (
+    (1.255528, -0.076749, -0.178779),
+    (-0.078411, 0.930809, 0.147602),
+    (0.004733, 0.691367, 0.303900),
+)
+
+_CVD_MATRICES = {
+    "deuteranopia": _DEUTERANOPIA_M,
+    "protanopia": _PROTANOPIA_M,
+    "tritanopia": _TRITANOPIA_M,
+}
+
 
 def simulate_cvd(rgb: tuple[int, int, int], kind: str) -> tuple[int, int, int]:
-    """Simulate deuteranopia or protanopia on an sRGB color tuple."""
+    """Simulate deuteranopia, protanopia, or tritanopia on an sRGB tuple."""
+    if kind not in _CVD_MATRICES:
+        raise ValueError(f"Unknown CVD kind: {kind!r}")
     r = _srgb_to_linear(rgb[0])
     g = _srgb_to_linear(rgb[1])
     b = _srgb_to_linear(rgb[2])
-    m = _DEUTERANOPIA_M if kind == "deuteranopia" else _PROTANOPIA_M
+    m = _CVD_MATRICES[kind]
     nr = m[0][0] * r + m[0][1] * g + m[0][2] * b
     ng = m[1][0] * r + m[1][1] * g + m[1][2] * b
     nb = m[2][0] * r + m[2][1] * g + m[2][2] * b
@@ -578,11 +592,12 @@ def _check_cvd_collision(ir: FigureIR) -> RuleResult:
             de_orig = delta_e_lab(c1, c2)
             if de_orig < 8.0:
                 continue  # already near-identical base colors
-            de_deut = delta_e_lab(simulate_cvd(c1, "deuteranopia"), simulate_cvd(c2, "deuteranopia"))
-            de_prot = delta_e_lab(simulate_cvd(c1, "protanopia"), simulate_cvd(c2, "protanopia"))
-            worst = min(de_deut, de_prot)
+            simulated = {
+                kind: delta_e_lab(simulate_cvd(c1, kind), simulate_cvd(c2, kind))
+                for kind in ("deuteranopia", "protanopia", "tritanopia")
+            }
+            mode, worst = min(simulated.items(), key=lambda item: item[1])
             min_de = min(min_de, worst)
-            mode = "deuteranopia" if de_deut <= de_prot else "protanopia"
             if worst < 16.0:
                 failures.append(
                     f"{n1} ({_rgb_hex(c1)}) vs {n2} ({_rgb_hex(c2)}) collapse under {mode} (dE={worst:.1f})"
@@ -594,7 +609,7 @@ def _check_cvd_collision(ir: FigureIR) -> RuleResult:
             "Color-Vision Deficiency (CVD)",
             STATUS_FAIL,
             SEVERITY_CRITICAL,
-            f"{len(failures)} series pair(s) collide under deuteranopia/protanopia simulation.",
+            f"{len(failures)} series pair(s) collide under deuteranopia/protanopia/tritanopia simulation.",
             evidence="; ".join(failures[:3]),
             fix="Switch to the Okabe-Ito palette (#0072B2, #D55E00, #009E73, #CC79A7) plus markers/hatching.",
             penalty=14,
@@ -604,7 +619,7 @@ def _check_cvd_collision(ir: FigureIR) -> RuleResult:
         "Color-Vision Deficiency (CVD)",
         STATUS_PASS,
         SEVERITY_INFO,
-        f"Series remain separable under deuteranopia & protanopia (min simulated dE={min_de:.1f}).",
+        f"Series remain separable under deuteranopia, protanopia & tritanopia (min simulated dE={min_de:.1f}).",
     )
 
 

@@ -11,7 +11,7 @@ Every check returns one of five explicit states: `PASS`, `FAIL`, `WARNING`, `NOT
 | `FIG-05` | WCAG 2.1 Contrast | Text < 4.5:1 or graphical series < 3.0:1 against background | — |
 | `FIG-06` | Perceptual Colormap | `jet`, `rainbow`, `hsv`, `gist_rainbow`, or `nipy_spectral` | — |
 | `FIG-07` | Grayscale Luminance | Distinct series separated by CIE $\Delta L^* < 10.0$ | Separation $10.0 \le \Delta L^* < 15.0$ |
-| `FIG-08` | CVD Collision | Series pair collapses under deuteranopia or protanopia ($\Delta E < 16.0$) | — |
+| `FIG-08` | CVD Collision | Series pair collapses under deuteranopia, protanopia, or tritanopia ($\Delta E < 16.0$) | — |
 | `FIG-09` | Bar-Chart Zero Baseline | — | Bar baseline > 0 (suppressed with `--allow-nonzero-bar`) |
 | `FIG-10` | Shared-Metric Y-Limits | — | Multiple subplots share a metric with different `ylim` bounds |
 | `FIG-11` | Legend Occlusion | SVG legend box intersects plotted bars, lines, or markers | `legend(loc="center")` over a Matplotlib bar chart |

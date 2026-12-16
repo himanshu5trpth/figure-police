@@ -30,13 +30,16 @@ if str(SCRIPTS_DIR) not in sys.path:
 import figcop  # noqa: E402
 from engine import contact_sheet, figure_loader  # noqa: E402
 from engine.models import (  # noqa: E402
+    AuditReport,
+    FigureIR,
     STATUS_FAIL,
     STATUS_NOT_RUN,
     STATUS_PASS,
     STATUS_UNKNOWN,
     STATUS_WARNING,
 )
-from engine.rules_engine import evaluate_rules  # noqa: E402
+from engine.reporters import render_html_lightbox  # noqa: E402
+from engine.rules_engine import delta_e_lab, evaluate_rules, simulate_cvd  # noqa: E402
 from engine.venue_specs import resolve_venue  # noqa: E402
 from engine.visual_fixer import build_svg_diff_patch, generate_visual_patches  # noqa: E402
 
@@ -204,6 +207,71 @@ class TestFigurePoliceCore(unittest.TestCase):
                 self.assertEqual(png_res["mode"], "pillow-png")
                 self.assertTrue(Path(png_res["path"]).is_file())
                 self.assertTrue(png_res["data_uri"].startswith("data:image/png;base64,"))
+
+
+class TestTritanopiaCvd(unittest.TestCase):
+    def _fig08(self, series_colors):
+        venue = resolve_venue("ieee-single")
+        rules, _score, _verdict, _quip = evaluate_rules(
+            FigureIR(source_path="tritanopia.svg", kind="svg", series_colors=series_colors), venue
+        )
+        return next(rule for rule in rules if rule.rule_id == "FIG-08")
+
+    def test_blue_yellow_pair_collides_under_tritanopia(self) -> None:
+        blue = (153, 204, 204)
+        yellow = (153, 204, 51)
+        for kind in ("deuteranopia", "protanopia"):
+            self.assertGreaterEqual(
+                delta_e_lab(simulate_cvd(blue, kind), simulate_cvd(yellow, kind)),
+                16,
+            )
+        self.assertLess(
+            delta_e_lab(
+                simulate_cvd(blue, "tritanopia"),
+                simulate_cvd(yellow, "tritanopia"),
+            ),
+            16,
+        )
+        result = self._fig08([("blue", blue), ("yellow", yellow)])
+        self.assertEqual(result.status, STATUS_FAIL)
+        self.assertIn("tritanopia", result.evidence)
+
+    def test_okabe_ito_palette_passes_fig08(self) -> None:
+        result = self._fig08(
+            [
+                ("blue", (0, 114, 178)),
+                ("vermillion", (213, 94, 0)),
+                ("green", (0, 158, 115)),
+                ("pink", (204, 121, 167)),
+            ]
+        )
+        self.assertEqual(result.status, STATUS_PASS)
+
+    def test_simulate_cvd_rejects_unknown_kind(self) -> None:
+        with self.assertRaises(ValueError):
+            simulate_cvd((0, 114, 178), "achromatopsia")
+
+    def test_lightbox_has_tritanopia_toggle(self) -> None:
+        venue = resolve_venue("ieee-single")
+        report = AuditReport(
+            target="tritanopia.svg",
+            venue_id=venue.venue_id,
+            venue_name=venue.name,
+            target_width_mm=venue.width_mm,
+            min_dpi=venue.min_dpi,
+            min_font_pt=venue.min_font_pt,
+            fail_font_pt=venue.fail_font_pt,
+            score=100,
+            verdict="Press-Ready",
+            verdict_quip="Clean.",
+            rules=[],
+            figure_ir=FigureIR(source_path="tritanopia.svg", kind="svg"),
+            preview_artifacts={"data_uri": "data:image/png;base64,AA=="},
+        )
+        html = render_html_lightbox(report, venue)
+        self.assertIn(">Tritanopia</button>", html)
+        self.assertIn('id="lb-trit"', html)
+        self.assertIn("mode-trit", html)
 
 
 class TestFigcopCLI(unittest.TestCase):
