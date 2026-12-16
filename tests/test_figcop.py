@@ -213,7 +213,7 @@ class TestTritanopiaCvd(unittest.TestCase):
     def _fig08(self, series_colors):
         venue = resolve_venue("ieee-single")
         rules, _score, _verdict, _quip = evaluate_rules(
-            FigureIR(series_colors=series_colors), venue
+            FigureIR(source_path="tritanopia.svg", kind="svg", series_colors=series_colors), venue
         )
         return next(rule for rule in rules if rule.rule_id == "FIG-08")
 
@@ -265,7 +265,7 @@ class TestTritanopiaCvd(unittest.TestCase):
             verdict="Press-Ready",
             verdict_quip="Clean.",
             rules=[],
-            figure_ir=FigureIR(),
+            figure_ir=FigureIR(source_path="tritanopia.svg", kind="svg"),
             preview_artifacts={"data_uri": "data:image/png;base64,AA=="},
         )
         html = render_html_lightbox(report, venue)
