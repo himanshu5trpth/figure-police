@@ -120,7 +120,7 @@ Scores from 90 to 100 earn **Press-Ready**. Scores from 75 to 89 earn **Minor Ga
 
 | Command | Purpose |
 | --- | --- |
-| `figcop audit TARGET` | Audit an `.svg`, `.png`, or `.py` Matplotlib script against venue rules |
+| `figcop audit TARGET` | Audit an `.svg`, `.png`, `.py` Matplotlib script, or a directory of figures against venue rules |
 | `figcop preview TARGET` | Generate a 4-panel print and colorblind contact sheet proof |
 | `figcop venues` | List built-in publication venue widths, font limits, and DPI rules |
 | `figcop style-patch [TARGET]` | Emit non-destructive Matplotlib `rcParams` and SVG layout diffs |
@@ -129,6 +129,11 @@ Scores from 90 to 100 earn **Press-Ready**. Scores from 75 to 89 earn **Minor Ga
 | `figcop doctor` | Verify Python runtime, optional Pillow/Matplotlib adapters, and fixtures |
 
 Supported options: `--venue`, `--width-mm`, `--dpi`, `--allow-nonzero-bar`, `--preview-dir`, `--fail-under`, `--execute`, `--config`, `--output`, `--format {terminal,json,markdown,html}`, `--verbose`, `--quiet`, `--dry-run`, `--help`, `--version`.
+
+Pass a directory to audit its figures in filename order: `figcop audit figures/ --format markdown --fail-under 85`.
+The terminal, Markdown, and JSON summaries show each score and its highest-penalty failing rule.
+The command exits 1 if any figure falls below the threshold. Directory audits skip subdirectories
+and symlinks, inspect Python scripts without executing them, and do not generate previews.
 
 ## Testing
 

@@ -20,6 +20,7 @@ from engine.contact_sheet import HAS_PILLOW, generate_contact_sheet
 from engine.figure_loader import HAS_MATPLOTLIB, load_figure
 from engine.models import ALIAS, AuditReport, PROJECT_NAME, VERSION
 from engine.reporters import (
+    render_batch,
     render_html_lightbox,
     render_json,
     render_markdown,
@@ -125,8 +126,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_audit = sub.add_parser("audit", parents=[sub_common], help="Audit a figure (.svg, .png, or .py) against venue print rules.")
-    p_audit.add_argument("target", help="Path to SVG, PNG, or Python Matplotlib script.")
+    p_audit = sub.add_parser("audit", parents=[sub_common], help="Audit a figure or directory of figures against venue print rules.")
+    p_audit.add_argument("target", help="Path to SVG, PNG, Python Matplotlib script, or flat directory.")
 
     p_prev = sub.add_parser("preview", parents=[sub_common], help="Render a 4-panel print & CVD contact sheet proof.")
     p_prev.add_argument("target", help="Path to SVG, PNG, or Python Matplotlib script.")
@@ -298,6 +299,32 @@ def main(argv: list[str] | None = None) -> int:
             return 2
     else:
         target_path = Path(args.target)
+
+    if cmd == "audit" and target_path.is_dir():
+        if fmt not in ("terminal", "markdown", "json") or execute or preview_dir:
+            sys.stderr.write("Directory audits support terminal, Markdown, and JSON without execution or previews.\n")
+            return 2
+        try:
+            targets = sorted(
+                path for path in target_path.iterdir()
+                if path.suffix.lower() in {".svg", ".png", ".py"} and not path.is_symlink() and path.is_file()
+            )
+            if not targets:
+                raise ValueError("No SVG, PNG, or Python figures found in the directory.")
+            reports = [
+                _run_audit(
+                    path, venue_id=venue_id, width_mm=width_mm, dpi=dpi,
+                    allow_nonzero_bar=allow_nonzero_bar, execute=False, preview_dir=None, dry_run=dry_run,
+                )[0]
+                for path in targets
+            ]
+        except (OSError, ValueError) as err:
+            sys.stderr.write(f"Error: {err}\n")
+            return 2
+        _write_or_print(render_batch(reports, fmt), output_path, dry_run=dry_run)
+        if any(report.figure_ir.parse_errors and report.figure_ir.kind == "unknown" for report in reports):
+            return 2
+        return int(fail_under is not None and any(report.score < fail_under for report in reports))
 
     try:
         report, venue = _run_audit(

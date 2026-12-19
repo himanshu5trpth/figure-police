@@ -275,6 +275,32 @@ class TestTritanopiaCvd(unittest.TestCase):
 
 
 class TestFigcopCLI(unittest.TestCase):
+    def test_audit_directory_sorts_and_checks_each_figure(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            figures = Path(tmp)
+            (figures / "z-clean.svg").write_bytes(CLEAN_SVG.read_bytes())
+            (figures / "a-dense.svg").write_bytes(CRIME_SVG.read_bytes())
+            (figures / "b-plot.py").write_bytes((EXAMPLES_DIR / "make_plot.py").read_bytes())
+            (figures / "c-raster.PNG").write_bytes((EXAMPLES_DIR / "low_dpi_chart.png").read_bytes())
+            (figures / "ignore.txt").write_text("not a figure", encoding="utf-8")
+            command = [sys.executable, str(SCRIPTS_DIR / "figcop.py"), "audit", tmp, "--fail-under", "90"]
+            output = subprocess.run([*command, "--format", "json"], capture_output=True, text=True)
+            self.assertEqual(output.returncode, 1, output.stderr)
+            rows = json.loads(output.stdout)["figures"]
+            self.assertEqual(
+                [row["figure"] for row in rows],
+                ["a-dense.svg", "b-plot.py", "c-raster.PNG", "z-clean.svg"],
+            )
+            self.assertLess(rows[0]["score"], 90)
+            self.assertGreaterEqual(rows[-1]["score"], 90)
+            self.assertTrue(rows[0]["worst_rule"]["id"].startswith("FIG-"))
+            for fmt in ("terminal", "markdown"):
+                output = subprocess.run([*command, "--format", fmt], capture_output=True, text=True)
+                self.assertEqual(output.returncode, 1, output.stderr)
+                self.assertIn("Print Readiness Score", output.stdout)
+                self.assertIn("a-dense.svg", output.stdout)
+                self.assertIn("z-clean.svg", output.stdout)
+
     def test_cli_subcommands_formats_and_dry_run(self) -> None:
         # --version
         proc = subprocess.run(
