@@ -78,6 +78,39 @@ def render_json(report: AuditReport) -> str:
     return json.dumps(report.to_dict(), indent=2) + "\n"
 
 
+def render_batch(reports: list[AuditReport], fmt: str) -> str:
+    """Summarize each figure and the failing rule with the largest score penalty."""
+    rows = []
+    for report in reports:
+        worst = max(
+            (rule for rule in report.rules if rule.status == STATUS_FAIL),
+            key=lambda rule: rule.penalty,
+            default=None,
+        )
+        rows.append({
+            "figure": Path(report.target).name,
+            "score": report.score,
+            "worst_rule": {"id": worst.rule_id, "name": worst.name} if worst else None,
+        })
+    if fmt == "json":
+        return json.dumps({"figures": rows}, indent=2) + "\n"
+
+    def label(row: dict) -> str:
+        rule = row["worst_rule"]
+        return f"{rule['id']} {rule['name']}" if rule else "None"
+
+    if fmt == "markdown":
+        lines = ["| Figure | Print Readiness Score | Worst failing rule |", "| --- | ---: | --- |"]
+        for row in rows:
+            name = html.escape(json.dumps(row["figure"])).replace("|", "&#124;")
+            lines.append(f"| {name} | {row['score']}/100 | {label(row)} |")
+    else:
+        lines = ["Figure | Print Readiness Score | Worst failing rule"]
+        for row in rows:
+            lines.append(f"{json.dumps(row['figure'])} | {row['score']}/100 | {label(row)}")
+    return "\n".join(lines) + "\n"
+
+
 def render_markdown(report: AuditReport) -> str:
     """Render Markdown audit summary suitable for PR comments or lab notes."""
     lines = [
